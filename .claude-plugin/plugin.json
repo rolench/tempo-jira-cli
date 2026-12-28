@@ -1,7 +1,7 @@
 {
   "name": "tempo",
   "description": "Teach Claude Code to log and review Tempo Timesheets hours safely with the tempo CLI.",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "author": {
     "name": "Lorenzo Magnanelli"
   },

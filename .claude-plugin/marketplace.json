@@ -11,7 +11,7 @@
       "name": "tempo",
       "source": "./",
       "description": "Skill for the tempo CLI: log, review and fix Jira worklogs in Tempo with safety rails.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "category": "productivity"
     }
   ]
