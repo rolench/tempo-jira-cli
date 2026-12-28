@@ -36,10 +36,10 @@ keyring = ["keyring>=25"]
 tempo = "tempo_cli.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/lore2601/tempo-jira-cli"
-Documentation = "https://github.com/lore2601/tempo-jira-cli#readme"
-Issues = "https://github.com/lore2601/tempo-jira-cli/issues"
-Changelog = "https://github.com/lore2601/tempo-jira-cli/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/rolench/tempo-jira-cli"
+Documentation = "https://github.com/rolench/tempo-jira-cli#readme"
+Issues = "https://github.com/rolench/tempo-jira-cli/issues"
+Changelog = "https://github.com/rolench/tempo-jira-cli/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = [

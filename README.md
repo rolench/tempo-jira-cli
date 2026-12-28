@@ -1,8 +1,8 @@
 # tempo: Tempo Timesheets from the command line
 
-[![CI](https://github.com/lore2601/tempo-jira-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/lore2601/tempo-jira-cli/actions/workflows/ci.yml)
+[![CI](https://github.com/rolench/tempo-jira-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/rolench/tempo-jira-cli/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/tempo-jira-cli?label=PyPI&cacheSeconds=3600)](https://pypi.org/project/tempo-jira-cli/)
-[![CodeQL](https://github.com/lore2601/tempo-jira-cli/actions/workflows/codeql.yml/badge.svg)](https://github.com/lore2601/tempo-jira-cli/actions/workflows/codeql.yml)
+[![CodeQL](https://github.com/rolench/tempo-jira-cli/actions/workflows/codeql.yml/badge.svg)](https://github.com/rolench/tempo-jira-cli/actions/workflows/codeql.yml)
 [![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 
@@ -49,7 +49,7 @@ Requires Python 3.11+.
 ```bash
 pipx install tempo-jira-cli          # or: uv tool install tempo-jira-cli
 # development version:
-pipx install git+https://github.com/lore2601/tempo-jira-cli
+pipx install git+https://github.com/rolench/tempo-jira-cli
 ```
 
 Optional: keep tokens in the OS keyring with `pipx install "tempo-jira-cli[keyring]"` and `export TEMPO_TOKEN_STORE=keyring`.
@@ -133,7 +133,7 @@ Configure them in `~/.config/tempo-cli/config.toml` (`tempo config init` writes 
 
 ## Using it with AI agents
 
-- **Claude Code plugin:** `/plugin marketplace add lore2601/tempo-jira-cli`, then `/plugin install tempo@tempo-jira-cli`.
+- **Claude Code plugin:** `/plugin marketplace add rolench/tempo-jira-cli`, then `/plugin install tempo@tempo-jira-cli`.
 - **Any agent:** copy [`skills/tempo/SKILL.md`](skills/tempo/SKILL.md) into its instructions, or let it run `tempo schema`.
 - Typical prompt: *"Log today's work: 2h on PROJ-12 (code review), the rest on PROJ-40, then show me what's missing this week."* The agent runs `tempo issues list --preset recent`, previews with `--dry-run`, asks you, then logs with `--yes`.
 

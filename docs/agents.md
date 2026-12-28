@@ -63,7 +63,7 @@ Logging hours is a good job for a coding agent. It already knows which issue it 
 
 - **Claude Code plugin:**
   ```
-  /plugin marketplace add lore2601/tempo-jira-cli
+  /plugin marketplace add rolench/tempo-jira-cli
   /plugin install tempo@tempo-jira-cli
   ```
 - **Manual:** copy `skills/tempo/` to `~/.claude/skills/tempo/`. For other agents, add the content of `skills/tempo/SKILL.md` to `AGENTS.md` / `GEMINI.md`.

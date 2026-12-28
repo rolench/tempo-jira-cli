@@ -5,8 +5,8 @@
   "author": {
     "name": "Lorenzo Magnanelli"
   },
-  "homepage": "https://github.com/lore2601/tempo-jira-cli",
-  "repository": "https://github.com/lore2601/tempo-jira-cli",
+  "homepage": "https://github.com/rolench/tempo-jira-cli",
+  "repository": "https://github.com/rolench/tempo-jira-cli",
   "license": "Apache-2.0",
   "keywords": ["tempo", "jira", "timesheets", "worklog", "skills"]
 }
