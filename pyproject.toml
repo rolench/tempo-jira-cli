@@ -40,10 +40,10 @@ remote = ["fastmcp>=4.2,<5"]
 tempo = "tempo_cli.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/lore2601/tempo-jira-cli"
-Documentation = "https://github.com/lore2601/tempo-jira-cli#readme"
-Issues = "https://github.com/lore2601/tempo-jira-cli/issues"
-Changelog = "https://github.com/lore2601/tempo-jira-cli/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/rolench/tempo-jira-cli"
+Documentation = "https://github.com/rolench/tempo-jira-cli#readme"
+Issues = "https://github.com/rolench/tempo-jira-cli/issues"
+Changelog = "https://github.com/rolench/tempo-jira-cli/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
@@ -64,7 +64,7 @@ path = "src/tempo_cli/__init__.py"
 packages = ["src/tempo_cli"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "docs", "skills", "README.md", "CHANGELOG.md", "LICENSE"]
+include = ["src", "tests", "skills", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [tool.ruff]
 line-length = 100

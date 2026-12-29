@@ -7,7 +7,7 @@ Only the latest released version receives security fixes.
 ## Reporting a vulnerability
 
 Please **do not open a public issue**. Report it privately through
-[GitHub Security Advisories](https://github.com/lore2601/tempo-jira-cli/security/advisories/new).
+[GitHub Security Advisories](https://github.com/rolench/tempo-jira-cli/security/advisories/new).
 Include steps to reproduce and the impact. You should get an answer within 7 days.
 
 ## Scope and threat model
@@ -27,7 +27,7 @@ The main risks are:
   the server. Each caller sends their own Tempo and Jira tokens in HTTP headers, which the
   server does not store. It refuses to listen beyond localhost without authentication, and OAuth
   admits only listed accounts. Ways around these checks, and anything that lets one caller act
-  as another, are in scope. See `docs/mcp-remote.md`.
+  as another, are in scope. See the README.
 
 Out of scope: issues in the Tempo or Jira APIs themselves, and a compromised local user
 account.

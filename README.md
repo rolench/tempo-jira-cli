@@ -1,8 +1,8 @@
 # tempo: Tempo Timesheets from the command line
 
-[![CI](https://github.com/lore2601/tempo-jira-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/lore2601/tempo-jira-cli/actions/workflows/ci.yml)
+[![CI](https://github.com/rolench/tempo-jira-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/rolench/tempo-jira-cli/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/tempo-jira-cli?label=PyPI&cacheSeconds=3600)](https://pypi.org/project/tempo-jira-cli/)
-[![CodeQL](https://github.com/lore2601/tempo-jira-cli/actions/workflows/codeql.yml/badge.svg)](https://github.com/lore2601/tempo-jira-cli/actions/workflows/codeql.yml)
+[![CodeQL](https://github.com/rolench/tempo-jira-cli/actions/workflows/codeql.yml/badge.svg)](https://github.com/rolench/tempo-jira-cli/actions/workflows/codeql.yml)
 [![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 
@@ -49,16 +49,16 @@ Requires Python 3.11+.
 ```bash
 pipx install tempo-jira-cli          # or: uv tool install tempo-jira-cli
 # development version:
-pipx install git+https://github.com/lore2601/tempo-jira-cli
+pipx install git+https://github.com/rolench/tempo-jira-cli
 ```
 
 Optional: keep tokens in the OS keyring with `pipx install "tempo-jira-cli[keyring]"` and `export TEMPO_TOKEN_STORE=keyring`.
 
 ## Set up (2 minutes)
 
-You need two tokens. Neither needs admin rights, and both act with **your own** permissions. Details are in [docs/setup.md](docs/setup.md).
+You need two tokens. Neither needs admin rights, and both act with **your own** permissions.
 
-1. **Tempo API token:** in Jira, open *Tempo → Settings → API integration → New token*. Give it access to worklogs and schedules.
+1. **Tempo API token:** in Jira, open *Tempo → Settings → API integration → New token*. Give it read and write access to worklogs, and read access to schedules, periods/approvals, work attributes and accounts. It is shown only once.
 2. **Atlassian API token:** create one at <https://id.atlassian.com/manage-profile/security/api-tokens>. It is used to resolve issue keys and your account id.
 
 ```bash
@@ -66,7 +66,7 @@ tempo auth login            # prompts for Jira URL, email and both tokens (hidde
 tempo auth status --check
 ```
 
-If your Tempo data lives in a regional cluster, add `--region eu` or `--region us`. Agents and CI can use environment variables instead: `TEMPO_API_TOKEN`, `JIRA_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`.
+If your Tempo data lives in a regional cluster, add `--region eu` or `--region us`: a `401` from Tempo with a valid token usually means the wrong region. Agents and CI can use environment variables instead: `TEMPO_API_TOKEN`, `JIRA_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`.
 
 ## Commands
 
@@ -84,7 +84,7 @@ If your Tempo data lives in a regional cluster, add `--region eu` or `--region u
 | `tempo api METHOD PATH [--jira] [-p JSON] [-b JSON]` | Any Tempo (or Jira) REST endpoint |
 | `tempo auth login\|status\|logout` | Credentials |
 | `tempo config show\|init` | Effective policy and file locations |
-| `tempo mcp [--read-only]` | Run as an [MCP server](docs/mcp.md) |
+| `tempo mcp [--read-only]` | Run as an [MCP server](#mcp-server) |
 | `tempo schema [COMMAND]` | Every command, option and exit code as JSON |
 
 Periods: `today`, `yesterday`, `week`, `last-week`, `month`, `last-month`. Weeks start on Monday. Run `tempo COMMAND --help` for every option.
@@ -134,25 +134,53 @@ Configure them in `~/.config/tempo-cli/config.toml` (`tempo config init` writes 
 
 ## Using it with AI agents
 
-- **Claude Code plugin:** `/plugin marketplace add lore2601/tempo-jira-cli`, then `/plugin install tempo@tempo-jira-cli`.
+- **Claude Code plugin:** `/plugin marketplace add rolench/tempo-jira-cli`, then `/plugin install tempo@tempo-jira-cli`.
 - **Any agent:** copy [`skills/tempo/SKILL.md`](skills/tempo/SKILL.md) into its instructions, or let it run `tempo schema`.
 - Typical prompt: *"Log today's work: 2h on PROJ-12 (code review), the rest on PROJ-40, then show me what's missing this week."* The agent runs `tempo issues list --preset recent`, previews with `--dry-run`, asks you, then logs with `--yes`.
 
-See [docs/agents.md](docs/agents.md) for permission rules and recipes.
+For an unattended agent, also set `TEMPO_ALLOW_PROJECTS=PROJ,OPS`; for one that only reports, `TEMPO_READ_ONLY=1`.
 
 ## MCP server
 
-The same commands are available as an [MCP](https://modelcontextprotocol.io/) server, for Claude Code, Claude Desktop, OpenAI Codex, Google Antigravity, Gemini CLI, Cursor and other clients:
+> **Experimental, on the `mcp` branch only.** It is not in the released package, and it has only been checked with automated tests: nobody has used it with a real client or a real account yet. Please [report](https://github.com/rolench/tempo-jira-cli/issues) what does not work.
+
+The same commands are available as a local [MCP](https://modelcontextprotocol.io/) server, for clients that do not run shell commands:
 
 ```bash
-pipx install --force "tempo-jira-cli[mcp]"
+pipx install --force "tempo-jira-cli[mcp] @ git+https://github.com/rolench/tempo-jira-cli@mcp"
 claude mcp add --scope user tempo -- tempo mcp      # Claude Code
-codex mcp add tempo -- tempo mcp                    # OpenAI Codex
 ```
 
-Writing tools keep the same policy and need `yes=true`; `tempo mcp --read-only` leaves them out. **[docs/mcp.md](docs/mcp.md)** has the setup for every client, the list of tools and how it works.
+For Claude Desktop and others, add a stdio server with command `tempo` (its full path) and argument `mcp`. Writing tools keep the same policy and need `yes=true`; `tempo mcp --read-only` leaves them out. `tempo mcp --list-tools` prints the tools. If an agent can run shell commands, the skill is enough.
 
-To use it from claude.ai, ChatGPT or another computer, `tempo mcp --http` runs on a server, with authentication. It never uses credentials stored there: each person sends their own tokens. See **[docs/mcp-remote.md](docs/mcp-remote.md)**.
+### Remote server
+
+`tempo mcp --http` (extra `remote`, or the [`Dockerfile`](Dockerfile)) serves the tools over HTTP. It does not listen beyond localhost without authentication. Each caller sends their own credentials in the headers `X-Tempo-Token`, `X-Jira-Email` and `X-Jira-Token`, and sees only what those allow. Credentials stored on the server are never used. Who may call it at all is a separate choice:
+
+| Variable | Value |
+|---|---|
+| `TEMPO_MCP_TOKEN` | A shared secret of at least 32 characters (`openssl rand -hex 32`), sent as `Authorization: Bearer` |
+| `TEMPO_MCP_OAUTH`, `TEMPO_MCP_OAUTH_CLIENT_ID`, `TEMPO_MCP_OAUTH_CLIENT_SECRET` | Instead of the token, or with it: `google` or `github`, and the OAuth app you create, with callback `https://YOUR-HOST/auth/callback` |
+| `TEMPO_MCP_ALLOWED_USERS` | Who may log in: Google e-mail addresses, or GitHub user names or numeric ids (safer; a name made only of digits is not accepted) |
+| `TEMPO_MCP_PUBLIC_URL` | `https://YOUR-HOST` |
+| `JIRA_URL`, `TEMPO_REGION` | The Jira site, and the Tempo region if you need it |
+
+With the variables in `mcp.env` (`chmod 600`):
+
+```bash
+docker build -t tempo-mcp "https://github.com/rolench/tempo-jira-cli.git#mcp"
+docker run -d --name tempo-mcp --restart unless-stopped --env-file mcp.env \
+  -p 127.0.0.1:8000:8000 -v tempo-data:/data tempo-mcp --read-only
+caddy reverse-proxy --from YOUR-HOST --to 127.0.0.1:8000     # HTTPS
+```
+
+```bash
+claude mcp add --scope user --transport http tempo https://YOUR-HOST/mcp \
+  --header "Authorization: Bearer $TEMPO_MCP_TOKEN" \
+  --header "X-Tempo-Token: $TEMPO_API_TOKEN" --header "X-Jira-Email: $JIRA_EMAIL" --header "X-Jira-Token: $JIRA_API_TOKEN"
+```
+
+claude.ai works only if its connector form lets you add those headers. ChatGPT cannot send them.
 
 ## Configuration reference
 
