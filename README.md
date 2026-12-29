@@ -139,6 +139,10 @@ Configure them in `~/.config/tempo-cli/config.toml` (`tempo config init` writes 
 
 For an unattended agent, also set `TEMPO_ALLOW_PROJECTS=PROJ,OPS`; for one that only reports, `TEMPO_READ_ONLY=1`.
 
+## MCP server
+
+An experimental [MCP](https://modelcontextprotocol.io/) server, local and remote, lives in the [`mcp` branch](https://github.com/rolench/tempo-jira-cli/tree/mcp) with its own instructions. It is not in the released package, and it has not been tried in real use yet.
+
 ## Configuration reference
 
 | Variable | Purpose |
