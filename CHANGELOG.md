@@ -14,6 +14,12 @@ All notable changes to this project are documented here. The format follows
   authentication, and never uses credentials stored on the server. It needs the new `remote` extra;
   a `Dockerfile` is included.
 
+## [0.1.3] - 2026-12-29
+
+### Changed
+
+- The setup guide is now in the README, and `docs/` is gone.
+
 ## [0.1.2] - 2026-12-28
 
 ### Changed
@@ -50,7 +56,8 @@ All notable changes to this project are documented here. The format follows
   hints, retries with backoff.
 - Agent skill (`skills/tempo/SKILL.md`) and Claude Code plugin marketplace manifest.
 
-[Unreleased]: https://github.com/rolench/tempo-jira-cli/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/rolench/tempo-jira-cli/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/rolench/tempo-jira-cli/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/rolench/tempo-jira-cli/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/rolench/tempo-jira-cli/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/rolench/tempo-jira-cli/releases/tag/v0.1.0
