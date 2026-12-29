@@ -56,9 +56,9 @@ Optional: keep tokens in the OS keyring with `pipx install "tempo-jira-cli[keyri
 
 ## Set up (2 minutes)
 
-You need two tokens. Neither needs admin rights, and both act with **your own** permissions. Details are in [docs/setup.md](docs/setup.md).
+You need two tokens. Neither needs admin rights, and both act with **your own** permissions.
 
-1. **Tempo API token:** in Jira, open *Tempo → Settings → API integration → New token*. Give it access to worklogs and schedules.
+1. **Tempo API token:** in Jira, open *Tempo → Settings → API integration → New token*. Give it read and write access to worklogs, and read access to schedules, periods/approvals, work attributes and accounts. It is shown only once.
 2. **Atlassian API token:** create one at <https://id.atlassian.com/manage-profile/security/api-tokens>. It is used to resolve issue keys and your account id.
 
 ```bash
@@ -66,7 +66,7 @@ tempo auth login            # prompts for Jira URL, email and both tokens (hidde
 tempo auth status --check
 ```
 
-If your Tempo data lives in a regional cluster, add `--region eu` or `--region us`. Agents and CI can use environment variables instead: `TEMPO_API_TOKEN`, `JIRA_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`.
+If your Tempo data lives in a regional cluster, add `--region eu` or `--region us`: a `401` from Tempo with a valid token usually means the wrong region. Agents and CI can use environment variables instead: `TEMPO_API_TOKEN`, `JIRA_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`.
 
 ## Commands
 
@@ -137,7 +137,7 @@ Configure them in `~/.config/tempo-cli/config.toml` (`tempo config init` writes 
 - **Any agent:** copy [`skills/tempo/SKILL.md`](skills/tempo/SKILL.md) into its instructions, or let it run `tempo schema`.
 - Typical prompt: *"Log today's work: 2h on PROJ-12 (code review), the rest on PROJ-40, then show me what's missing this week."* The agent runs `tempo issues list --preset recent`, previews with `--dry-run`, asks you, then logs with `--yes`.
 
-See [docs/agents.md](docs/agents.md) for permission rules and recipes.
+For an unattended agent, also set `TEMPO_ALLOW_PROJECTS=PROJ,OPS`; for one that only reports, `TEMPO_READ_ONLY=1`.
 
 ## Configuration reference
 
